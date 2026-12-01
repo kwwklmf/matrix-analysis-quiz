@@ -1,6 +1,6 @@
 # Lecture 5–7 Quiz 复习 · 定义、结论与证明
 
-三讲共 **37 个页边标注条目**。下面的编号可以直接点击。复习证明时，先只看标题和结论，在纸上写出推导，再对照正文检查每一步。
+三讲共 **37 个页边标注条目**。下面的编号可以直接点击。复习证明时，先只看标题和结论，在纸上写出推导，再对照英文证明检查每一步。
 
 | 讲次 | DEF · 默写定义 | 只标 RESULT · 写全条件与结论 | RESULT + PROOF · 同时掌握证明 |
 |---|---|---|---|
@@ -29,17 +29,15 @@ $$
 
 $V,W$ 分别是 $n\times n$ 和 $m\times m$ 酉矩阵。$\Sigma\in\mathbb R^{n\times m}$ 仅在 $(j,j)$ 处填 $\sigma_j$（$1\le j\le q$），其余元素为零。恰有 $r$ 个奇异值为正。$v_j,w_j$ 分别称为左、右奇异向量。若 $A$ 为实矩阵，可取 $V,W$ 为实正交矩阵。
 
-**证明**
+**Proof.** Since $x^*A^*Ax=\|Ax\|_2^2$, the Hermitian matrix $A^*A$ is positive semidefinite and $\ker(A^*A)=\ker A$. By the spectral theorem, there is an orthonormal basis $w_1,\ldots,w_m$ with $A^*Aw_j=\mu_jw_j$ and $\mu_1\ge\cdots\ge\mu_m\ge0$. Rank–nullity gives exactly $r$ positive eigenvalues. Set $\sigma_j=\sqrt{\mu_j}$ for $1\le j\le q$ and $v_j=Aw_j/\sigma_j$ for $1\le j\le r$. Then
 
-1. **先找右奇异向量。** $A^*A$ 是 Hermitian 半正定矩阵，且 $x^*A^*Ax=\|Ax\|_2^2$ 给出 $\ker(A^*A)=\ker A$。由谱定理取标准正交特征基 $w_1,\ldots,w_m$，使 $A^*Aw_j=\mu_jw_j$，$\mu_1\ge\cdots\ge\mu_m\ge0$。由秩–零度定理，恰有 $r$ 个 $\mu_j>0$。
-2. **用 $A$ 构造左奇异向量。** 对 $1\le j\le q$ 令 $\sigma_j=\sqrt{\mu_j}$。对 $j\le r$ 令 $v_j=Aw_j/\sigma_j$。它们标准正交，因为对 $i,j\le r$，
+$$
+v_i^*v_j=\frac{w_i^*A^*Aw_j}{\sigma_i\sigma_j}
+=\frac{\mu_j}{\sigma_i\sigma_j}w_i^*w_j=\delta_{ij}
+\qquad(1\le i,j\le r).
+$$
 
-   $$
-   v_i^*v_j=\frac{w_i^*A^*Aw_j}{\sigma_i\sigma_j}
-   =\frac{\mu_j}{\sigma_i\sigma_j}w_i^*w_j=\delta_{ij}.
-   $$
-
-3. **补齐基，再按列验算。** 把 $v_1,\ldots,v_r$ 补成 $\mathbb C^n$ 的标准正交基。对 $j\le r$ 有 $Aw_j=\sigma_jv_j$。对 $r<j\le m$ 有 $\|Aw_j\|_2^2=\mu_j=0$。所以 $AW=V\Sigma$，右乘 $W^*$ 即得分解。实矩阵可在上述两处分别使用实谱定理和实正交基扩充。
+Extend $v_1,\ldots,v_r$ to an orthonormal basis of $\mathbb C^n$. For $j>r$, $\|Aw_j\|_2^2=\mu_j=0$. Hence $AW=V\Sigma$, where $W$ and $V$ have the respective basis vectors as columns and $\Sigma$ has the $\sigma_j$ on its rectangular diagonal and zeros elsewhere. As $W$ is unitary, $A=V\Sigma W^*$. For real $A$, the real spectral theorem and orthonormal completion over $\mathbb R$ give real orthogonal factors. ∎
 
 <a id="r5-2"></a>
 
@@ -56,16 +54,13 @@ $$
 
 若 $n\le m$，则 $\chi_{A^*A}(t)=t^{m-n}\chi_{AA^*}(t)$，其中 $\chi_B(t)=\det(tI-B)$。
 
-**证明**
-
-代入 SVD 得 $AA^*=V(\Sigma\Sigma^*)V^*$ 和 $A^*A=W(\Sigma^*\Sigma)W^*$。中间两个对角矩阵分别有 $n$ 和 $m$ 个对角元，前 $r$ 项均为 $\sigma_j^2$，其余为零。这给出正谱、零重数及倒序开根的公式。再把对角元代入特征多项式，
+**Proof.** Substituting $A=V\Sigma W^*$ gives $AA^*=V(\Sigma\Sigma^*)V^*$ and $A^*A=W(\Sigma^*\Sigma)W^*$. The middle matrices are diagonal. Both have positive entries $\sigma_1^2,\ldots,\sigma_r^2$, followed by $n-r$ and $m-r$ zeros, respectively. Reading their eigenvalues in increasing order yields
 
 $$
-\chi_{AA^*}(t)=t^{n-r}\prod_{j=1}^r(t-\sigma_j^2),\qquad
-\chi_{A^*A}(t)=t^{m-r}\prod_{j=1}^r(t-\sigma_j^2).
+\lambda_{n-j+1}(AA^*)=\sigma_j^2=\lambda_{m-j+1}(A^*A),\qquad 1\le j\le q.
 $$
 
-两式相比较即得 $n\le m$ 时的关系。
+Taking nonnegative square roots gives (5.2). Writing $g(t)=\prod_{j=1}^r(t-\sigma_j^2)$, we have $\chi_{AA^*}(t)=t^{n-r}g(t)$ and $\chi_{A^*A}(t)=t^{m-r}g(t)$. Thus $\chi_{A^*A}(t)=t^{m-n}\chi_{AA^*}(t)$ when $n\le m$. ∎
 
 <a id="r5-4"></a>
 
@@ -75,11 +70,13 @@ $$
 
 设 $A\in\mathbb C^{n\times n}$ 正规，即 $A^*A=AA^*$。把特征值按代数重数列出，并按模从大到小重新编号，则 $\sigma_j(A)=|\lambda_j|$，$1\le j\le n$。
 
-**证明**
+**Proof.** By Schur's theorem, $T=U^*AU$ is upper triangular for some unitary $U$. Since $A$ is normal, $T^*T=TT^*$. Comparing their $(1,1)$ entries gives
 
-1. 用 Schur 分解写 $T=U^*AU$，其中 $U$ 酉、$T$ 上三角。$T$ 仍正规。比较 $T^*T$ 和 $TT^*$ 的 $(1,1)$ 元得 $|T_{11}|^2=\sum_{j=1}^n|T_{1j}|^2$。所以第一行主对角线右侧全为零。
-2. 此时 $T$ 分成一个标量块和一个仍然正规的上三角块。对后者归纳，得到 $T=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$。
-3. 因而 $A^*A=U\operatorname{diag}(|\lambda_1|^2,\ldots,|\lambda_n|^2)U^*$。用 Lemma 5.2 开平方，再按模降序排列。
+$$
+|T_{11}|^2=\sum_{j=1}^{n}|T_{1j}|^2.
+$$
+
+Thus $T_{1j}=0$ for $j>1$, so $T$ is the direct sum of $[T_{11}]$ and a smaller normal upper triangular matrix. Induction on the size of the remaining block shows that $T$ is diagonal. Writing its diagonal entries as $\lambda_j$, we obtain $A^*A=U\operatorname{diag}(|\lambda_1|^2,\ldots,|\lambda_n|^2)U^*$. Lemma 5.2 now gives $\sigma_j(A)=|\lambda_j|$ after ordering by decreasing modulus, with multiplicities. ∎
 
 <a id="r5-6"></a>
 
@@ -98,9 +95,14 @@ $$
 \end{aligned}
 $$
 
-**证明**
+**Proof.** Write $x=\sum_{j=1}^m\xi_jw_j$ and $y=\sum_{j=1}^n\eta_jv_j$. The SVD and its adjoint give
 
-写 $x=\sum_{j=1}^m\xi_jw_j$，则 $Ax=\sum_{j=1}^r\sigma_j\xi_jv_j$。前 $r$ 个输出系数可任意指定，所以得到 $\operatorname{Im}(A)$。输出等于零当且仅当前 $r$ 个输入系数全为零，所以得到 $\ker A$。对 $A^*=W\Sigma^*V^*$ 交换两组基做同一计算，得到另两个空间。两组基各自标准正交，便得到两个正交补等式。空向量组的张成空间取 $\{0\}$。
+$$
+Ax=\sum_{j=1}^r\sigma_j\xi_jv_j,\qquad
+A^*y=\sum_{j=1}^r\sigma_j\eta_jw_j.
+$$
+
+Since $\sigma_j>0$ for $j\le r$, the first sum ranges over $\operatorname{span}(v_1,\ldots,v_r)$ and vanishes exactly when $\xi_1=\cdots=\xi_r=0$. Thus $\ker A=\operatorname{span}(w_{r+1},\ldots,w_m)$. The second sum gives $\operatorname{Im}(A^*)=\operatorname{span}(w_1,\ldots,w_r)$ and $\ker A^*=\operatorname{span}(v_{r+1},\ldots,v_n)$. Orthonormality of the two bases gives $\operatorname{Im}(A^*)=(\ker A)^\perp$ and $\ker A^*=\operatorname{Im}(A)^\perp$. Here the span of an empty family is $\{0\}$. ∎
 
 <a id="r5-7"></a>
 
@@ -115,11 +117,15 @@ $$
 \|A\|_{\mathrm{HS}}^2=\sum_{j=1}^{q}\sigma_j(A)^2. \tag{5.3}
 $$
 
-**证明**
+**Proof.** Since $U$ and $Z$ are unitary, $U$ preserves lengths and $Z$ maps the unit sphere onto itself. Hence $\|UAZ\|=\max_{\|x\|_2=1}\|AZx\|_2=\|A\|$. For the Hilbert–Schmidt norm, $\|B\|_{\mathrm{HS}}^2=\operatorname{tr}(B^*B)$ and cyclicity of the trace give
 
-1. $U$ 保持向量长度，$Z$ 把单位球面映满自身，故 $\max_{\|x\|_2=1}\|UAZx\|_2=\max_{\|y\|_2=1}\|Ay\|_2$。
-2. HS 范数的平方等于各列长度的平方和，左乘 $U$ 保持它。又因 $\|B^*\|_{\mathrm{HS}}=\|B\|_{\mathrm{HS}}$，右乘也保持它，即 $\|AZ\|_{\mathrm{HS}}=\|Z^*A^*\|_{\mathrm{HS}}=\|A^*\|_{\mathrm{HS}}$。
-3. 因此只需计算 $\Sigma$。对任意 $y$，$\|\Sigma y\|_2^2=\sum_{j=1}^q\sigma_j^2|y_j|^2\le\sigma_1^2\|y\|_2^2$，而 $y=e_1$ 取等。把 $\Sigma$ 各元素的模平方相加，就得到另一条公式。
+$$
+\|UAZ\|_{\mathrm{HS}}^2
+=\operatorname{tr}(Z^*A^*AZ)
+=\operatorname{tr}(A^*A)=\|A\|_{\mathrm{HS}}^2.
+$$
+
+By these invariances it suffices to compute both norms of $\Sigma$. For any $y$, $\|\Sigma y\|_2^2=\sum_{j=1}^q\sigma_j^2|y_j|^2\le\sigma_1^2\|y\|_2^2$, with equality at $y=e_1$. Thus $\|\Sigma\|=\sigma_1$. Summing the squares of its entries gives $\|\Sigma\|_{\mathrm{HS}}^2=\sum_{j=1}^q\sigma_j^2$. ∎
 
 <a id="r5-8"></a>
 
@@ -233,17 +239,13 @@ $A=0$ 时 $A^\dagger=0$。**英文表述**　Given an SVD $A=V\Sigma W^*$, its M
 
 若 $T\in\mathbb K^{n\times n}$ 可逆，则存在 $p\in\mathbb K[X]$，使 $T^{-1}=p(T)$ 且 $\deg p\le n^2-1$。
 
-**证明**
+**Proof.** The space of $n\times n$ matrices has dimension $n^2$, so $I,T,\ldots,T^{n^2}$ are linearly dependent. Let $d$ be the least index for which $T^d=\sum_{j=0}^{d-1}a_jT^j$. Then $1\le d\le n^2$ and $I,T,\ldots,T^{d-1}$ are linearly independent. If $a_0=0$, multiplication by $T^{-1}$ would give $T^{d-1}=\sum_{j=1}^{d-1}a_jT^{j-1}$, contradicting this independence. Hence $a_0\ne0$, and the same multiplication gives
 
-1. 矩阵空间维数为 $n^2$，所以 $I,T,\ldots,T^{n^2}$ 线性相关。取第一次出现相关的幂次 $d$，则 $1\le d\le n^2$，前 $d$ 项 $I,T,\ldots,T^{d-1}$ 线性无关，而 $T^d=a_0I+\sum_{j=1}^{d-1}a_jT^j$。
-2. **为什么一定能除以 $a_0$？** 若 $a_0=0$，两边乘 $T^{-1}$ 得 $T^{d-1}=\sum_{j=1}^{d-1}a_jT^{j-1}$，与前 $d$ 项无关矛盾。
-3. 在原关系两边乘 $T^{-1}$，移项得
+$$
+T^{-1}=\frac{1}{a_0}\left(T^{d-1}-\sum_{j=1}^{d-1}a_jT^{j-1}\right).
+$$
 
-   $$
-   T^{-1}=\frac{1}{a_0}\left(T^{d-1}-\sum_{j=1}^{d-1}a_jT^{j-1}\right).
-   $$
-
-   右端正是 $T$ 的多项式，次数至多 $d-1\le n^2-1$。
+The right-hand side is a polynomial in $T$ of degree at most $d-1\le n^2-1$. ∎
 
 <a id="r6-2"></a>
 
@@ -253,9 +255,7 @@ $A=0$ 时 $A^\dagger=0$。**英文表述**　Given an SVD $A=V\Sigma W^*$, its M
 
 若 $T$ 是可逆上三角矩阵，则 $T^{-1}$ 也是上三角矩阵。下三角情形同理。两种情形均有 $(T^{-1})_{ii}=1/t_{ii}$，所以单位三角矩阵求逆后仍是相同类型的单位三角矩阵。
 
-**证明**
-
-$I$ 与 $T$ 都是上三角矩阵，上三角矩阵对加法、数乘、乘法封闭，所以 $T$ 的每个多项式都上三角。由 Lemma 6.1，$T^{-1}=p(T)$ 也上三角。两个同型三角矩阵相乘时，第 $i$ 个对角元等于两者第 $i$ 个对角元之积。对 $TT^{-1}=I$ 取该元素便得 $t_{ii}(T^{-1})_{ii}=1$。把上三角换成下三角，论证相同。
+**Proof.** By Lemma 6.1, $T^{-1}=p(T)$ for some polynomial $p$. Sums and products of upper triangular matrices are upper triangular, so $p(T)$ is upper triangular whenever $T$ is. The same argument applies to lower triangular matrices. Taking the $i$th diagonal entry of $TT^{-1}=I$ gives $t_{ii}(T^{-1})_{ii}=1$. Thus $(T^{-1})_{ii}=1/t_{ii}$, which equals $1$ whenever $t_{ii}=1$. ∎
 
 <a id="d6-1"></a>
 
@@ -275,19 +275,23 @@ $A=LU$ 称为 LU 分解，其中 $L$ 下三角，$U$ 上三角。讲义默认采
 
 设 $A$ **可逆**。$A$ 存在不换行的 LU 分解，当且仅当 $\Delta_k\ne0$ 对 $k=1,\ldots,n$ 全部成立。存在时，取 $L$ 为单位下三角所得到的分解唯一。
 
-**证明**
+**Proof.** *Necessity.* Suppose $A=LU$ with $L$ unit lower triangular and $U$ upper triangular. Since $A$ is invertible, both factors are invertible. Triangularity gives $A_{[k]}=L_{[k]}U_{[k]}$, hence $\Delta_k=\prod_{j=1}^k u_{jj}\ne0$ for every $k$.
 
-1. **必要性。** 若 $A=LU$，两个因子都可逆。由三角结构 $A_{[k]}=L_{[k]}U_{[k]}$，所以 $\Delta_k=\prod_{j=1}^k u_{jj}\ne0$。
-2. **充分性，用一次消元把问题降一阶。** $n=1$ 时取 $L=[1]$、$U=A$。对 $n>1$，写 $A=\begin{pmatrix}\alpha&r\\c&B\end{pmatrix}$，其中 $\alpha=\Delta_1\ne0$，$r$ 为行向量，$c$ 为列向量。消去首列后，右下块为 Schur 补 $S=B-cr/\alpha$。对 $A_{[k+1]}$ 做同样的消元，行列式不变，得到 $\Delta_{k+1}=\alpha\det S_{[k]}$。故 $S$ 的各个顺序主子式也非零。
-3. **拼回因子。** 对 $S$ 用归纳假设，写成 $S=L_1U_1$。此时
+*Sufficiency.* Assume all $\Delta_k\ne0$. We induct on $n$. For $n=1$, take $L=[1]$ and $U=A$. For $n>1$, write
 
-   $$
-   A=\begin{pmatrix}1&0\\c/\alpha&L_1\end{pmatrix}
-     \begin{pmatrix}\alpha&r\\0&U_1\end{pmatrix},
-   $$
+$$
+A=\begin{pmatrix}\alpha&r\\c&B\end{pmatrix},\qquad
+\alpha=\Delta_1\ne0,\qquad S=B-cr/\alpha.
+$$
 
-   左因子是单位下三角，右因子是上三角。
-4. **唯一性。** 设 $LU=\widetilde L\widetilde U$ 为两个规范化分解，则 $\widetilde L^{-1}L=\widetilde U U^{-1}$。左边是单位下三角，右边是上三角。共同的矩阵只能是 $I$，于是两组因子逐个相同。
+Elimination in the first column of $A_{[k+1]}$ gives $\Delta_{k+1}=\alpha\det S_{[k]}$ for $1\le k<n$. Thus every leading principal minor of $S$ is nonzero. By induction $S=L_1U_1$ with $L_1$ unit lower triangular. Direct multiplication gives the required factorization
+
+$$
+A=\begin{pmatrix}1&0\\c/\alpha&L_1\end{pmatrix}
+  \begin{pmatrix}\alpha&r\\0&U_1\end{pmatrix}.
+$$
+
+*Uniqueness.* If $LU=\widetilde L\widetilde U$ are two normalized factorizations, then $\widetilde L^{-1}L=\widetilde U U^{-1}$. This matrix is both unit lower triangular and upper triangular, hence it is $I$. Therefore $L=\widetilde L$ and $U=\widetilde U$. ∎
 
 <a id="r6-6"></a>
 
@@ -325,25 +329,22 @@ $$
 
 每个可逆方阵 $A$ 都存在置换矩阵 $P$，使 $PA=LU$，其中 $L$ 单位下三角、$U$ 可逆上三角。讲义约定 $P$ 左乘 $A$，因此求解原方程 $Ax=b$ 时，应先解 $Ly=Pb$。
 
-**证明**
+**Proof.** We induct on $n$. For $n=1$, take $P=L=[1]$ and $U=A$. For $n>1$, invertibility guarantees a nonzero entry in the first column. Choose a row permutation $P_1$ moving it to position $(1,1)$. With $\alpha\ne0$, $v=c/\alpha$, and $S=B-vr$, one elimination step gives
 
-1. 对阶数归纳。$n=1$ 时显然。$n>1$ 时，可逆矩阵第一列一定有非零元素。用行置换 $P_1$ 将它移到左上角，记作 $\alpha\ne0$。做一次消元，记首列乘数组成的向量为 $v$，得到
+$$
+P_1A=\begin{pmatrix}\alpha&r\\c&B\end{pmatrix}
+=\begin{pmatrix}1&0\\v&I\end{pmatrix}
+ \begin{pmatrix}\alpha&r\\0&S\end{pmatrix}.
+$$
 
-   $$
-   P_1A=\begin{pmatrix}1&0\\v&I\end{pmatrix}
-          \begin{pmatrix}\alpha&r\\0&S\end{pmatrix}.
-   $$
+Since $\alpha\det S=\det(P_1A)\ne0$, $S$ is invertible. By induction there is a permutation $Q$ such that $QS=L_1U_1$, with $L_1$ unit lower triangular and $U_1$ invertible upper triangular. Put $P=\operatorname{diag}(1,Q)P_1$. Then
 
-2. $\det(P_1A)=\alpha\det S\ne0$，故 $S$ 可逆。对这个较小矩阵应用归纳假设，得到置换 $Q$ 以及 $QS=L_1U_1$。
-3. 在大矩阵中保留首行、按 $Q$ 重排其余行。以前算出的首列乘数也随之变成 $Qv$。因此
+$$
+PA=\begin{pmatrix}1&0\\Qv&L_1\end{pmatrix}
+   \begin{pmatrix}\alpha&r\\0&U_1\end{pmatrix}.
+$$
 
-   $$
-   \underbrace{\operatorname{diag}(1,Q)P_1}_{P}A
-   =\underbrace{\begin{pmatrix}1&0\\Qv&L_1\end{pmatrix}}_{L}
-    \underbrace{\begin{pmatrix}\alpha&r\\0&U_1\end{pmatrix}}_{U}.
-   $$
-
-   $P$ 是置换矩阵，右侧两个因子具备所需的三角结构，且 $U$ 的对角元均非零。
+The first factor is unit lower triangular. The second is upper triangular with nonzero diagonal. With $PA=LU$, the system $Ax=b$ is solved by $Ly=Pb$ followed by $Ux=y$. ∎
 
 ## Lecture 7
 
@@ -357,9 +358,13 @@ $$
 
 对 $A\in\mathbb C^{n\times n}$、$p\in\mathbb C[X]$，有 $\operatorname{Sp}(p(A))=p(\operatorname{Sp}(A))$。更精确地，若按代数重数列出 $A$ 的特征值 $\lambda_1,\ldots,\lambda_n$，则 $p(A)$ 的特征值按重数恰为 $p(\lambda_1),\ldots,p(\lambda_n)$。不同 $\lambda$ 映到同一数值时，重数相加。实矩阵与实多项式也可在复数域中读谱。
 
-**证明**
+**Proof.** By Schur's theorem, $A=UTU^*$ with $T$ upper triangular and diagonal entries $\lambda_1,\ldots,\lambda_n$. Each $T^k$ is upper triangular with diagonal entries $\lambda_j^k$. Thus $p(T)$ is upper triangular with diagonal entries $p(\lambda_j)$. Since $p(A)=Up(T)U^*$,
 
-Schur 分解给出 $A=UTU^*$，其中 $T$ 上三角，对角元为 $\lambda_1,\ldots,\lambda_n$。$T^j$ 仍上三角，对角元为各 $\lambda_i^j$，故 $p(T)$ 的对角元逐个是 $p(\lambda_i)$。上三角矩阵的特征多项式由这些对角元给出，而 $p(A)=Up(T)U^*$ 与 $p(T)$ 相似，结论随之成立。
+$$
+\chi_{p(A)}(X)=\prod_{j=1}^n\bigl(X-p(\lambda_j)\bigr).
+$$
+
+Its roots are precisely the values $p(\lambda_j)$, with multiplicities added whenever values coincide. For a real matrix and polynomial, the same argument applies over $\mathbb C$. ∎
 
 <a id="r7-2"></a>
 
@@ -373,11 +378,15 @@ $$
 A^n+c_{n-1}A^{n-1}+\cdots+c_1A+c_0I_n=0.
 $$
 
-**证明**
+**Proof.** Over $\mathbb C$, choose a Schur decomposition $A=UTU^*$ with diagonal entries $\lambda_1,\ldots,\lambda_n$. Let $F_0=\{0\}$ and $F_k=\operatorname{span}(e_1,\ldots,e_k)$. Upper triangularity gives $Te_j\in F_j$ and $Te_k-\lambda_ke_k\in F_{k-1}$. Hence $(T-\lambda_kI)F_k\subseteq F_{k-1}$.
 
-1. 在 $\mathbb C$ 上写 $A=UTU^*$，$T$ 上三角且对角元为 $\lambda_1,\ldots,\lambda_n$。令 $F_0=\{0\}$，$F_k=\operatorname{span}(e_1,\ldots,e_k)$。
-2. **每个因子让子空间下降一层。** 对 $j<k$，上三角性给出 $(T-\lambda_kI)e_j\in F_j\subseteq F_{k-1}$。对 $j=k$，减去 $\lambda_ke_k$ 恰好消掉第 $k$ 个坐标，也落在 $F_{k-1}$。所以 $(T-\lambda_kI)F_k\subseteq F_{k-1}$。
-3. 从右端的 $T-\lambda_nI$ 开始逐个作用，$(T-\lambda_1I)\cdots(T-\lambda_nI)$ 把 $F_n$ 送到 $F_0$。因 $\chi_A(X)=\prod_{k=1}^n(X-\lambda_k)$，这说明 $\chi_A(T)=0$。相似变换给出 $\chi_A(A)=0$。实矩阵视为复矩阵即可，所得矩阵等式仍在实数域成立。
+Since $\chi_A(X)=\prod_{k=1}^n(X-\lambda_k)$, applying the factors from right to left gives
+
+$$
+\chi_A(T)F_n=(T-\lambda_1I)\cdots(T-\lambda_nI)F_n\subseteq F_0.
+$$
+
+As $F_n=\mathbb C^n$, $\chi_A(T)=0$ and $\chi_A(A)=U\chi_A(T)U^*=0$. The same identity holds for a real matrix by viewing it over $\mathbb C$. ∎
 
 <a id="r7-3"></a>
 
@@ -392,12 +401,11 @@ $$
 \text{一组基为 }I,A,\ldots,A^{d-1},\qquad \dim\mathbb K[A]=d.
 $$
 
-**证明**
+**Proof.** Put $d=\deg P_A$. For any polynomial $p$, division gives $p=qP_A+r$, where $r=0$ or $\deg r<d$. Evaluating at $A$ yields $p(A)=r(A)$. If $p(A)=0$, minimality of $P_A$ forces $r=0$. Thus $p(A)=0$ exactly when $P_A\mid p$. Cayley–Hamilton now gives $P_A\mid\chi_A$, so $d\le n$. Also $d\ge1$, since a nonzero constant evaluates to a nonzero multiple of $I$.
 
-1. **整除与次数。** 把任何多项式 $f$ 带余除以 $P_A$。若 $f(A)=0$，余式也消去 $A$，由 $P_A$ 的最小次数知余式只能为零。因此 $f(A)=0\iff P_A\mid f$。取 $f=\chi_A$，由 7.2 得 $P_A\mid\chi_A$ 和 $d\le n$。非零常数多项式不可能消去 $A$，故 $d\ge1$。
-2. **根集的两个方向。** 整除说明 $P_A$ 的根都是 $\chi_A$ 的根。反过来，若 $Ax=\lambda x$ 且 $x\ne0$，则 $0=P_A(A)x=P_A(\lambda)x$，故 $P_A(\lambda)=0$。实矩阵也可在 $\mathbb C^n$ 中取这个特征向量。
-3. **余式的存在与唯一。** 写 $p=qP_A+r$，代入即得 $p(A)=r(A)$。若还有 $r_1(A)=r_2(A)$ 且两者次数均小于 $d$（允许零多项式），则 $r_1-r_2$ 消去 $A$，由最小性得 $r_1=r_2$。
-4. **基与维数。** 展开 $r(A)$ 说明 $I,A,\ldots,A^{d-1}$ 张成 $\mathbb K[A]$。这些矩阵的任何非平凡线性关系都会给出一个次数小于 $d$ 的非零消去多项式，故它们也线性无关，维数即为 $d$。
+Divisibility shows that every root of $P_A$ is a root of $\chi_A$. Conversely, if $Av=\lambda v$ for $v\ne0$ over $\mathbb C$, then $0=P_A(A)v=P_A(\lambda)v$, so $P_A(\lambda)=0$.
+
+If two such remainders give the same matrix, their difference annihilates $A$ and must be zero by minimality. Thus every $p(A)$ has a unique expansion in $I,A,\ldots,A^{d-1}$. These matrices form a basis of $\mathbb K[A]$, of dimension $d$. ∎
 
 <a id="r7-6"></a>
 
@@ -407,18 +415,13 @@ $$
 
 若 $p,q\in\mathbb K[X]$ 互素，则 $\ker(p(A)q(A))=\ker p(A)\oplus\ker q(A)$，且两个直和分量都在 $A$ 的作用下不变。
 
-**证明**
+**Proof.** Since $p$ and $q$ are coprime, choose $u,v\in\mathbb K[X]$ with $up+vq=1$. For $x\in\ker(p(A)q(A))$, evaluating this identity gives
 
-1. 由 Bézout 恒等式，存在 $u,v$ 使 $up+vq=1$。对 $x\in\ker(p(A)q(A))$，在 $A$ 处代入恒等式并作用于 $x$，得到
+$$
+x=v(A)q(A)x+u(A)p(A)x.
+$$
 
-   $$
-   x=\underbrace{v(A)q(A)x}_{x_p\in\ker p(A)}
-    +\underbrace{u(A)p(A)x}_{x_q\in\ker q(A)}.
-   $$
-
-   例如 $p(A)x_p=v(A)p(A)q(A)x=0$，另一项的验证相同。反向包含也成立，因为 $p(A)q(A)$ 在两个核上都为零。
-2. 若 $x$ 同时属于两个核，再用一次 Bézout 恒等式，立即得到 $x=0$。所以是直和。
-3. 若 $x\in\ker p(A)$，则 $p(A)Ax=Ap(A)x=0$，故 $Ax$ 仍在该核中。对 $q$ 同理。
+All polynomials in $A$ commute. Applying $p(A)$ to the first summand gives zero, and applying $q(A)$ to the second gives zero. Conversely, $p(A)q(A)$ vanishes on both kernels. Their intersection is $\{0\}$, since the same Bézout identity gives $x=0$ whenever $p(A)x=q(A)x=0$. This proves the direct sum. Finally, $p(A)Ax=Ap(A)x$ implies that $\ker p(A)$ is $A$-invariant, and the same argument applies to $\ker q(A)$. ∎
 
 <a id="r7-7"></a>
 
@@ -459,10 +462,9 @@ $G_\lambda$ 中的非零向量称为广义特征向量。$E_\lambda\subseteq G_\
 
 $A$ 在 $\mathbb K$ 上可对角化，当且仅当 $P_A$ **在同一数域 $\mathbb K$ 上分裂为互不相同的一次因子**。
 
-**证明**
+**Proof.** Suppose $A$ is diagonalizable over $\mathbb K$ and let $\lambda_1,\ldots,\lambda_s$ be its distinct eigenvalues. The polynomial $g(X)=\prod_{i=1}^s(X-\lambda_i)$ vanishes on the diagonal form of $A$, so $g(A)=0$ and $P_A\mid g$. Each $\lambda_i$ is a root of $P_A$ by Corollary 7.3. Since both polynomials are monic, $P_A=g$.
 
-1. 若 $P_A(X)=\prod_i(X-\lambda_i)$，其中 $\lambda_i\in\mathbb K$ 且彼此不同，则这些因子互素，乘积消去 $A$。由 7.7，$\mathbb K^n=\bigoplus_i\ker(A-\lambda_iI)$。把各个特征空间的基合并，就得到由特征向量组成的基。
-2. 若 $A$ 在 $\mathbb K$ 上相似于对角矩阵 $D$，令 $g(X)=\prod_\lambda(X-\lambda)$，乘积遍历 $D$ 上不同的对角元，则 $g(D)=0$，所以 $g(A)=0$，$P_A\mid g$。又由 7.3，每个特征值都是 $P_A$ 的根，于是 $P_A=g$。
+Conversely, suppose $P_A(X)=\prod_{i=1}^s(X-\lambda_i)$ with distinct $\lambda_i\in\mathbb K$. These factors are pairwise coprime and their product annihilates $A$. Theorem 7.7 gives $\mathbb K^n=\bigoplus_{i=1}^s\ker(A-\lambda_iI)$. Combining bases of these eigenspaces gives an eigenbasis over $\mathbb K$, so $A$ is diagonalizable over $\mathbb K$. ∎
 
 <a id="d7-2"></a>
 
@@ -525,11 +527,14 @@ $\lambda_1,\ldots,\lambda_s$ 是不同的特征值，$d_{ij}$ 是对应的块大
 | 几何重数 $\dim E_{\lambda_i}$ | $\alpha_i$，即块数 |
 | $P_A$ 中因子 $X-\lambda_i$ 的指数 | $\max_j d_{ij}$，所以 $P_A(X)=\prod_i(X-\lambda_i)^{\max_j d_{ij}}$ |
 
-**证明**
+**Proof.** Work in a Jordan basis and fix $\lambda_i$. A block $J_d(\lambda_i)$ contributes $(X-\lambda_i)^d$ to $\chi_A$. Put $N=J_d(\lambda_i)-\lambda_iI$. Since $Ne_1=0$ and $Ne_j=e_{j-1}$ for $2\le j\le d$, we have $\ker N=\operatorname{span}(e_1)$, $N^d=0$, and $N^{d-1}\ne0$. Blocks for other eigenvalues are invertible after the same shift. Therefore
 
-1. 一个大小为 $d$ 的 $\lambda_i$ 块贡献 $d$ 个等于 $\lambda_i$ 的对角元，故其特征多项式贡献 $(X-\lambda_i)^d$。在该块上 $(J-\lambda_iI)^n=0$，而其他特征值的块平移后可逆。因此这些块的总长度既是代数重数，也是 $\dim G_{\lambda_i}$。
-2. 每个 $\lambda_i$ 块平移后变成 $J_d(0)$。在标准基下，$J_d(0)e_1=0$，而 $J_d(0)e_j=e_{j-1}$ 对 $2\le j\le d$ 成立，故核恰由 $e_1$ 张成。其他特征值的块贡献零维核，合计得到几何重数 $\alpha_i$。
-3. 在一个 $\lambda_i$ 块上，$N=J_d(\lambda_i)-\lambda_iI$ 满足 $N^d=0$ 而 $N^{d-1}\ne0$。把非零多项式写成 $p(X)=(X-\lambda_i)^h g(X)$，$g(\lambda_i)\ne0$。则 $g(J_d(\lambda_i))$ 是对角元均为 $g(\lambda_i)$ 的可逆上三角矩阵。因此 $p$ 消去这个块当且仅当 $h\ge d$。要同时消去所有块，每个特征值所需的最小指数就是其最大块长。
+$$
+\beta_i=\sum_{j=1}^{\alpha_i}d_{ij}=\dim G_{\lambda_i},
+\qquad \dim E_{\lambda_i}=\alpha_i.
+$$
+
+On $J=J_d(\lambda_i)$, write a nonzero polynomial as $p(X)=(X-\lambda_i)^h g(X)$ with $g(\lambda_i)\ne0$. The upper triangular matrix $g(J)$ has nonzero diagonal $g(\lambda_i)$ and is invertible. Hence $p(J)=0$ exactly when $J_d(0)^h=0$, that is, when $h\ge d$. A polynomial annihilates $A$ exactly when it annihilates every block. The least possible exponent for each $\lambda_i$ is therefore $\max_j d_{ij}$, giving $P_A(X)=\prod_i(X-\lambda_i)^{\max_j d_{ij}}$. ∎
 
 <a id="r7-18"></a>
 
@@ -552,14 +557,20 @@ p(J)=\sum_{k=0}^{d-1}\frac{p^{(k)}(\lambda)}{k!}N^k,\qquad
 p(J)=0\iff (X-\lambda)^d\mid p(X).
 $$
 
-**证明**
+取 $d=2$，上式给出
 
-1. 将 $p(X)$ 按 $X-\lambda$ 的幂作 Taylor 展开。代入 $X=J$ 时 $X-\lambda$ 对应 $N$，而 $N^d=0$，所以只剩 $k=0,\ldots,d-1$ 的项。
-2. $I,N,\ldots,N^{d-1}$ 各自的非零元分别位于主对角线、第 $1$ 条直到第 $d-1$ 条超对角线，互不重叠，故这些矩阵线性无关。因此 $p(J)=0$ 当且仅当 $p(\lambda),p'(\lambda),\ldots,p^{(d-1)}(\lambda)$ 全为零，等价于 $(X-\lambda)^d\mid p$。例如 $d=2$ 时，
+$$
+p(J_2(\lambda))=\begin{pmatrix}p(\lambda)&p'(\lambda)\\0&p(\lambda)\end{pmatrix}.
+$$
 
-   $$
-   p(J_2(\lambda))=\begin{pmatrix}p(\lambda)&p'(\lambda)\\0&p(\lambda)\end{pmatrix}.
-   $$
+**Proof.** Write the polynomial in powers of $X-\lambda$ as $p(X)=\sum_{k\ge 0}a_k(X-\lambda)^k$, where $a_k=p^{(k)}(\lambda)/k!$. Substituting $J=\lambda I_d+N$ and using $N^d=0$ gives
+
+$$
+p(J)=\sum_{k=0}^{d-1}a_kN^k
+=\sum_{k=0}^{d-1}\frac{p^{(k)}(\lambda)}{k!}N^k.
+$$
+
+For $0\le k<d$, $N^k$ has ones on the $k$th superdiagonal and zeros elsewhere, with $k=0$ denoting the main diagonal. These $d$ matrices are linearly independent. Thus $p(J)=0$ if and only if $a_0=\cdots=a_{d-1}=0$, which is equivalent to $(X-\lambda)^d\mid p(X)$. ∎
 
 <a id="d7-4"></a>
 
@@ -590,26 +601,26 @@ $$
 | $t,u\in\mathbb R$ | $e^{(t+u)A}=e^{tA}e^{uA}$，$(e^{tA})^{-1}=e^{-tA}$ |
 | $t\in\mathbb R$ | $\dfrac{d}{dt}e^{tA}=Ae^{tA}=e^{tA}A$ |
 
-**证明**
+**Proof.** For every $k\ge0$, $(S^{-1}AS)^k=S^{-1}A^kS$, and the $k$th power of a block diagonal matrix is the block diagonal matrix of the $k$th powers. Summing the exponential series gives the similarity and block diagonal identities.
 
-1. **相似与分块。** $(S^{-1}AS)^k=S^{-1}A^kS$。分块对角矩阵的 $k$ 次幂也逐块取幂。对指数级数的每个部分和使用这两个事实，再取极限，得到前两式。
-2. **交换时拆指数。** 绝对收敛允许把 $e^Ae^B$ 的乘积按总次数 $m$ 分组。$AB=BA$ 保证可以使用二项式公式，所以
+If $AB=BA$, absolute convergence allows us to group the product of the two exponential series by total degree. The binomial theorem then gives
 
-   $$
-   e^Ae^B=\sum_{m=0}^{\infty}\sum_{k=0}^m
-       \frac{A^kB^{m-k}}{k!(m-k)!}
-   =\sum_{m=0}^{\infty}\frac{(A+B)^m}{m!}=e^{A+B}.
-   $$
+$$
+e^Ae^B=\sum_{m=0}^{\infty}\sum_{k=0}^m
+\frac{A^k B^{m-k}}{k!(m-k)!}
+=\sum_{m=0}^{\infty}\frac{(A+B)^m}{m!}=e^{A+B}.
+$$
 
-   交换 $A,B$ 得另一个乘法顺序。取 $tA,uA$ 得群性质，再取 $u=-t$ 并用 $e^0=I$ 得逆公式。
-3. **求导。** 在 $|t|\le T$ 上，第 $k$ 项求导后的范数至多为 $T^{k-1}\|A\|^k/(k-1)!$。这些上界之和为 $\|A\|e^{T\|A\|}$，故导数级数在每个有界区间上一致收敛，可以逐项求导。于是
+Interchanging $A$ and $B$ gives $e^Be^A=e^{A+B}$. Since $tA$ and $uA$ commute, $e^{tA}e^{uA}=e^{(t+u)A}$. Taking $u=-t$ gives $(e^{tA})^{-1}=e^{-tA}$.
 
-   $$
-   \frac{d}{dt}e^{tA}
-   =\sum_{k=1}^{\infty}\frac{t^{k-1}A^k}{(k-1)!}=Ae^{tA}.
-   $$
+On $|t|\le T$, the norm of the derivative of the $k$th term, for $k\ge1$, is bounded by $T^{k-1}\|A\|^k/(k-1)!$. These bounds sum to $\|A\|e^{T\|A\|}$, so the derivative series converges uniformly there. Termwise differentiation gives
 
-   $A$ 和自己的每个幂都可交换，故也等于 $e^{tA}A$。
+$$
+\frac{d}{dt}e^{tA}
+=\sum_{k=1}^{\infty}\frac{t^{k-1}A^k}{(k-1)!}=Ae^{tA}=e^{tA}A,
+$$
+
+where the last equality follows because $A$ commutes with every power of $A$. ∎
 
 <a id="r7-23"></a>
 
@@ -628,9 +639,14 @@ e^{tJ}=e^{t\lambda}\sum_{k=0}^{d-1}\frac{t^k}{k!}N^k,\qquad
 \end{cases}
 $$
 
-**证明**
+**Proof.** Write $J=\lambda I_d+N$, where $N=J_d(0)$. The two summands commute and $N^d=0$. Hence
 
-从 $J=\lambda I_d+N$ 出发。两个加数可交换，由 7.21，$e^{tJ}=e^{t\lambda}e^{tN}$。又因 $N^d=0$，$e^{tN}$ 的级数在 $k=d-1$ 截断。$N^k$ 只在第 $k$ 条超对角线上有 $1$（$k=0$ 为主对角线），故位置 $(i,j)$ 对应 $k=j-i$，得到元素公式。
+$$
+e^{tJ}=e^{t\lambda I_d}e^{tN}
+=e^{t\lambda}\sum_{k=0}^{d-1}\frac{t^k}{k!}N^k.
+$$
+
+The matrix $N^k$ has ones on the $k$th superdiagonal and zeros elsewhere, with $N^0=I_d$. If $j\ge i$, only $k=j-i$ contributes to entry $(i,j)$, giving $e^{t\lambda}t^{j-i}/(j-i)!$. If $j<i$, every term at that entry is zero. ∎
 
 <a id="r7-24"></a>
 
@@ -645,9 +661,14 @@ $$
 \qquad \det(e^{tA})=e^{t\operatorname{tr}(A)}.
 $$
 
-**证明**
+**Proof.** Write $A=SJS^{-1}$ in Jordan form, and list its eigenvalues $\lambda_1,\ldots,\lambda_n$ with algebraic multiplicity. Then $e^{tA}=Se^{tJ}S^{-1}$. By Proposition 7.23, $e^{tJ}$ is upper triangular with diagonal entries $e^{t\lambda_1},\ldots,e^{t\lambda_n}$. These are the eigenvalues of $e^{tA}$, counted with multiplicity. Their product gives
 
-在 Jordan 基下按块计算 $e^{tA}$。由 7.23，每一块都上三角。若把 $A$ 的特征值按代数重数列为 $\lambda_1,\ldots,\lambda_n$，这些块的对角元就是 $e^{t\lambda_1},\ldots,e^{t\lambda_n}$，从而得到谱。将对角元相乘得到 $\det(e^{tA})=\prod_{j=1}^ne^{t\lambda_j}=e^{t\sum_j\lambda_j}=e^{t\operatorname{tr}(A)}$。换回原基时，谱与行列式都保持。
+$$
+\det(e^{tA})=\prod_{j=1}^n e^{t\lambda_j}
+=e^{t\sum_{j=1}^n\lambda_j}=e^{t\operatorname{tr}(A)},
+$$
+
+since $\operatorname{tr}(A)=\operatorname{tr}(J)=\sum_{j=1}^n\lambda_j$. ∎
 
 <a id="r7-25"></a>
 
@@ -657,17 +678,16 @@ $$
 
 给定 $A\in\mathbb K^{n\times n}$、$y_0\in\mathbb K^n$，方程 $\dot y(t)=Ay(t)$ 和初值 $y(0)=y_0$ 在整个 $\mathbb R$ 上有唯一可微解 $y(t)=e^{tA}y_0$。
 
-**证明**
+**Proof.** *Existence.* Set $y(t)=e^{tA}y_0$ for $t\in\mathbb R$. Then $y(0)=Iy_0=y_0$ and, by Proposition 7.21, $y'(t)=Ae^{tA}y_0=Ay(t)$.
 
-1. **存在。** $e^{0A}y_0=y_0$，且由 7.21，$\frac{d}{dt}(e^{tA}y_0)=Ae^{tA}y_0$，所以该函数满足两项要求。
-2. **唯一。** 取任意解 $y(t)$，乘以积分因子 $e^{-tA}$。因 $A$ 与 $e^{-tA}$ 可交换，
+*Uniqueness.* Let $z$ be any solution with $z(0)=y_0$. Since $A$ commutes with $e^{-tA}$,
 
-   $$
-   \frac{d}{dt}\big(e^{-tA}y(t)\big)
-   =-Ae^{-tA}y(t)+e^{-tA}Ay(t)=0.
-   $$
+$$
+\frac{d}{dt}\bigl(e^{-tA}z(t)\bigr)
+=-Ae^{-tA}z(t)+e^{-tA}Az(t)=0.
+$$
 
-   所以 $e^{-tA}y(t)$ 恒等于其初值 $y_0$。左乘 $e^{tA}$ 得 $y(t)=e^{tA}y_0$。
+Thus $e^{-tA}z(t)$ is constant and equals its value $y_0$ at $t=0$. Multiplying by $e^{tA}$ gives $z(t)=e^{tA}y_0$. ∎
 
 <a id="r7-27"></a>
 
@@ -683,11 +703,9 @@ $$
 \operatorname{Re}\lambda<0\ \text{对 }A\text{ 的每个复特征值都成立}.
 $$
 
-**证明**
+**Proof.** *Sufficiency.* Suppose every eigenvalue of $A$ has negative real part. Take a Jordan form $A=SJS^{-1}$ over $\mathbb C$. By Proposition 7.23, each nonzero entry of $e^{tJ}$ is a constant multiple of $t^ke^{t\lambda}$ for some $k\ge0$ and some eigenvalue $\lambda$. As $t\to+\infty$, its modulus tends to zero because $t^ke^{t\operatorname{Re}\lambda}\to0$. Hence $e^{tA}=Se^{tJ}S^{-1}\to0$, and $y(t)=e^{tA}y_0\to0$ for every $y_0$.
 
-1. **充分性。** 在复数域取 Jordan 形。由 7.23，每个块指数的非零元素均为常数乘 $t^ke^{t\lambda}$。当 $\operatorname{Re}\lambda<0$ 时，$|t^ke^{t\lambda}|=t^ke^{t\operatorname{Re}\lambda}\to0$（$t\to+\infty$）。所有块都趋于零，乘回固定的 $S,S^{-1}$ 后 $e^{tA}\to0$，因此对所有 $y_0$ 都有 $e^{tA}y_0\to0$。
-2. **必要性。** 若某个 $\operatorname{Re}\lambda\ge0$，取特征向量 $v\ne0$。因 $A^kv=\lambda^kv$，有 $e^{tA}v=e^{t\lambda}v$，其范数为 $e^{t\operatorname{Re}\lambda}\|v\|_2$，不会趋于零。这也说明不等式必须严格。
-3. **若题目只允许实初值。** 实矩阵的上述 $v$ 可能是复向量。写 $v=u+iw$。若两个实初值 $u,w$ 的解都趋于零，则 $e^{tA}v=e^{tA}u+i e^{tA}w$ 也趋于零，矛盾。因此至少有一个实初值的解不衰减。
+*Necessity.* Suppose $Av=\lambda v$ for some $v\ne0$ with $\operatorname{Re}\lambda\ge0$. Since $A^kv=\lambda^kv$, the exponential series gives $e^{tA}v=e^{t\lambda}v$. Its norm $e^{t\operatorname{Re}\lambda}\|v\|_2$ does not tend to zero. If $A$ is real and only real initial data are allowed, write $v=u+iw$ with $u,w\in\mathbb R^n$. If both $e^{tA}u$ and $e^{tA}w$ tended to zero, then so would their combination $e^{tA}v$, a contradiction. Thus decay for every initial value implies $\operatorname{Re}\lambda<0$ for every eigenvalue. ∎
 
 ## 闭卷自测
 
