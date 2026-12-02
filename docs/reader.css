@@ -1,13 +1,13 @@
 * { box-sizing: border-box; }
 :root {
-  color-scheme: dark;
-  --paper: #000;
-  --ink: #fff;
-  --muted: #ccc;
-  --link: #fff;
-  --line: #494949;
-  --tint: #101010;
-  --focus: #ddd;
+  color-scheme: only light;
+  --paper: #fff;
+  --ink: #000;
+  --muted: #454545;
+  --link: #000;
+  --line: #ccc;
+  --tint: #fff;
+  --focus: #333;
   font-family: "Source Sans 3", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 html { scroll-padding-top: 5rem; }
@@ -24,24 +24,24 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-r
 }
 .brand { font-weight: 750; letter-spacing: .05em; color: var(--ink); text-decoration: none; }
 .bar nav { display: flex; align-items: center; gap: clamp(.65rem, 2.3vw, 1.65rem); }
-.bar nav a, .repo { font-size: .94rem; font-weight: 550; text-decoration: none; }
+.bar nav a, .repo { font-size: .875rem; font-weight: 550; text-decoration: none; }
 .bar nav a:hover, .repo:hover { text-decoration: underline; }
 .bar nav a, .brand, .repo { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: pre; }
 .repo { margin-left: auto; }
 .short { display: none; }
-.reader { width: min(54rem, calc(100% - 3rem)); margin: 0 auto; padding: 2.9rem 0 6rem; font-size: .96rem; line-height: 1.85; }
+.reader { width: min(54rem, calc(100% - 3rem)); margin: 0 auto; padding: 2.9rem 0 6rem; font-size: .875rem; line-height: 1.85; }
 h1, h2, h3 { overflow-wrap: anywhere; }
 h1 {
   font-family: "STIX Two Text", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
-  font-size: clamp(1.9rem, 4.1vw, 2.85rem); line-height: 1.23;
+  font-size: clamp(1.75rem, 3.8vw, 2.65rem); line-height: 1.23;
   letter-spacing: -.024em; margin: 0 0 1.2rem; text-wrap: balance;
   word-break: keep-all; overflow-wrap: normal;
 }
-h2 { margin: 3.5rem 0 1.15rem; padding-top: 1rem; border-top: 3px solid var(--link); font-size: 1.65rem; line-height: 1.3; }
-h3 { font-size: clamp(1.1rem, 2.2vw, 1.32rem); line-height: 1.48; margin: 2.4rem 0 .55rem; }
+h2 { margin: 3.5rem 0 1.15rem; padding-top: 1rem; border-top: 3px solid var(--link); font-size: 1.5rem; line-height: 1.3; }
+h3 { font-size: clamp(1.03rem, 2.05vw, 1.24rem); line-height: 1.48; margin: 2.4rem 0 .55rem; }
 p { margin: .8rem 0; }
 h1 + p { color: var(--muted); margin: 1rem 0 1.75rem; }
-h3 + p:has(> strong:first-child) { color: var(--muted); font-size: .92rem; margin: .25rem 0 .9rem; }
+h3 + p:has(> strong:first-child) { color: var(--muted); font-size: .86rem; margin: .25rem 0 .9rem; }
 h3 + p > strong:first-child { color: var(--link); }
 p:has(> a[id]:only-child) { height: 0; margin: 0; }
 strong { font-weight: 700; }
@@ -61,7 +61,7 @@ math[display="block"] { min-width: max-content; margin: .18rem auto; }
 .math-line > math:last-child { margin-inline-end: 0; }
 .math-source { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .wrapped-display .math-line { text-align: center; line-height: 2; }
-.reader > table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .91rem; margin: 1.25rem 0; }
+.reader > table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .85rem; margin: 1.25rem 0; }
 .reader th, .reader td { padding: .6rem .7rem; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 .reader th { background: var(--tint); }
 .reader > table:first-of-type { display: table; width: 100%; table-layout: fixed; line-height: 1.65; }
@@ -78,8 +78,8 @@ math[display="block"] { min-width: max-content; margin: .18rem auto; }
   .bar nav { gap: .65rem; }
   .wide { display: none; }
   .short { display: inline; }
-  .reader { width: calc(100% - 2rem); padding: 1.9rem 0 4rem; font-size: .9375rem; }
-  h1 { font-size: clamp(1.65rem, 6.8vw, 2.15rem); }
+  .reader { width: calc(100% - 2rem); padding: 1.9rem 0 4rem; font-size: .875rem; }
+  h1 { font-size: clamp(1.55rem, 6.4vw, 2rem); }
   h2 { margin-top: 2.65rem; }
   .reader > table:first-of-type, .reader > table:first-of-type tbody { display: block; }
   .reader > table:first-of-type thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
